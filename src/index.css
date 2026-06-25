@@ -1,0 +1,376 @@
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --mono: "Fira Mono", "SFMono-Regular", ui-monospace, Menlo, monospace;
+  --sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --rule: rgba(0, 0, 0, 0.85);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- shared image frame (parallax + hover zoom) ---------- */
+.frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.frame__reveal {
+  position: absolute;
+  inset: 0;
+}
+
+.frame__img {
+  position: absolute;
+  inset: -15% 0;
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+/* ---------- captions (mono) ---------- */
+.mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+}
+
+.mono p {
+  margin: 0;
+}
+
+.rule {
+  height: 1px;
+  background: var(--rule);
+  width: 100%;
+}
+
+.mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 128px;
+  margin-top: 15px;
+}
+
+/* ========================================================= */
+/*  MOBILE-FIRST: everything stacks in normal flow            */
+/* ========================================================= */
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* header */
+.masthead {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 36px;
+  letter-spacing: -0.72px;
+  line-height: 1;
+}
+
+.logo sup {
+  font-size: 15px;
+  top: 0.2em;
+}
+
+.lede,
+.nav,
+.reach {
+  font-family: var(--sans);
+  font-size: 17px;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.lede {
+  max-width: 347px;
+}
+
+.reach {
+  display: inline-block;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 6px;
+  width: max-content;
+}
+
+/* hero */
+.hero {
+  position: relative;
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero__imgA {
+  height: 60vw;
+}
+
+.hero__imgB {
+  height: 70vw;
+}
+
+.hero__capRight,
+.hero__capLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cap-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 287px;
+  max-width: 100%;
+}
+
+.her-gaze {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+  width: 171px;
+}
+
+/* editorial cards */
+.cards {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.card__img {
+  height: 75vw;
+}
+
+.card__caption {
+  display: flex;
+  gap: 30px;
+  max-width: 550px;
+}
+
+.card__labels {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 171px;
+  flex: none;
+}
+
+.card__labels .rule {
+  width: 171px;
+}
+
+.card__labels .list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 128px;
+}
+
+.card__body {
+  flex: 1;
+}
+
+.footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ========================================================= */
+/*  DESKTOP: faithful absolute composition (>= 1100px)        */
+/* ========================================================= */
+@media (min-width: 1100px) {
+  .page {
+    padding: 0;
+    height: 1766px;
+  }
+
+  .masthead {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-top: none;
+    padding: 0;
+    display: block;
+  }
+
+  .masthead::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 44px;
+    width: 1352px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .logo {
+    position: absolute;
+    top: 47px;
+    left: 44px;
+  }
+
+  .lede {
+    position: absolute;
+    top: 47px;
+    left: 343px;
+    width: 347px;
+  }
+
+  .nav {
+    position: absolute;
+    top: 51px;
+    left: 846px;
+    width: 220px;
+  }
+
+  .reach {
+    position: absolute;
+    top: 51px;
+    left: 1238px;
+    width: 158px;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .reach::after {
+    content: "";
+    position: absolute;
+    top: 29px;
+    left: 0;
+    width: 158px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .hero {
+    position: static;
+    margin: 0;
+  }
+
+  .hero__imgA {
+    position: absolute;
+    top: 206px;
+    left: 44px;
+    width: 1038px;
+    height: 492px;
+  }
+
+  .hero__imgB {
+    position: absolute;
+    top: 512px;
+    left: 522px;
+    width: 876px;
+    height: 529px;
+  }
+
+  .hero__capRight {
+    position: absolute;
+    top: 206px;
+    left: 1110px;
+    width: 288px;
+    gap: 0;
+  }
+
+  .hero__capRight .cap-block {
+    width: 287px;
+  }
+
+  .hero__capRight .her-gaze {
+    margin-top: 32px;
+  }
+
+  .hero__capRight .mini-list {
+    margin-top: 14px;
+  }
+
+  .hero__capLeft {
+    position: absolute;
+    top: 728px;
+    left: 44px;
+    width: 452px;
+    gap: 0;
+  }
+
+  .hero__capLeft .swiss {
+    width: 452px;
+  }
+
+  .hero__capLeft .rule {
+    width: 171px;
+    margin-top: 16px;
+  }
+
+  .cards {
+    position: absolute;
+    top: 1135px;
+    left: 44px;
+    width: 1352px;
+    margin: 0;
+    grid-template-columns: 665px 665px;
+    gap: 22px;
+  }
+
+  .card__img {
+    height: 470px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
